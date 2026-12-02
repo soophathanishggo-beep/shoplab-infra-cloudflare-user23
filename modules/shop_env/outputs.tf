@@ -8,3 +8,7 @@ output "web_public_ips" {
 output "k3s_public_ip" {
   value = var.enable_k3s ? module.k3s[0].public_ips["k3s"] : null
 }
+
+output "urls" {
+  value = { for k, v in cloudflare_dns_record.shop : k => "https://${v.name}/" }
+}
